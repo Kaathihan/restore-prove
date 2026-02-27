@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "restore-prove"
+version = "0.1.0"
+description = "Immutable Proof-of-Restore Verification Runner for MSP backup auditing and compliance (HIPAA, CMMC, SOC 2, cyber-insurance)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "restore-prove contributors" }
+]
+keywords = ["backup", "verification", "compliance", "hipaa", "soc2", "cmmc", "msp", "ed25519"]
+dependencies = [
+  "cryptography>=42.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+restore-prove = "restore_prove.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
