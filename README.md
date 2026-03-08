@@ -155,3 +155,7 @@ Any modification to the manifest, timestamps, RTO, check statuses, or evidence h
 ```bash
 .venv/bin/pytest
 ```
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for the threat model, security controls, known limits, and private vulnerability reporting.
