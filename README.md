@@ -1,8 +1,17 @@
 # restore-prove
 
+[![CI](https://github.com/Kaathihan/restore-prove/actions/workflows/ci.yml/badge.svg)](https://github.com/Kaathihan/restore-prove/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Kaathihan/restore-prove/actions/workflows/codeql.yml/badge.svg)](https://github.com/Kaathihan/restore-prove/actions/workflows/codeql.yml)
+
 **Immutable "Proof-of-Restore" Verification Runner** for Managed Service Providers (MSPs), security teams, and compliance auditors (**HIPAA**, **CMMC**, **SOC 2**, and **cyber-insurance**).
 
 `restore-prove` automates the missing half of backup compliance: **proving that backups actually restore cleanly**, measuring exact **Recovery Time Objective (RTO)** in an ephemeral isolated sandbox, hashing all restored evidence with **SHA-256**, signing the resulting manifest with **Ed25519**, and generating auditor-ready **Markdown** and **self-contained HTML** certificates.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="restore-prove terminal preview" src="assets/hero-light.svg" width="880">
+</picture>
 
 ## Architecture & Workflow
 
@@ -149,6 +158,20 @@ Any modification to the manifest, timestamps, RTO, check statuses, or evidence h
 | `patient-ledger-db` | `sqlite` | **PASS** | 2.45 | integrity_check=ok, foreign_key_violations=0 |
 | `executive-mailbox-export` | `mbox_or_json` | **PASS** | 1.18 | format=json, record_count=2, min_records=2 |
 ```
+
+## Field Use Cases
+
+### 1. Quarterly HIPAA / SOC 2 / Cyber-Insurance Restore Drill
+- **Scenario:** A healthcare MSP must provide tamper-evident proof to a cyber-insurance underwriter that patient databases and EHR configs restore within a 15-second RTO.
+- **Command:** `restore-prove run --plan plan.json --key ./keys/restore_prove.key --out-dir ./proofs`
+- **Outcome:** Restores backups into an ephemeral sandbox, runs SQLite integrity/foreign-key checks and filesystem canary checks, destroys the sandbox, and outputs an Ed25519-signed `proof.json` plus Markdown and HTML certificates.
+
+### 2. Independent Offline Verification by External Auditors
+- **Scenario:** An external SOC 2 auditor needs to verify that a submitted restore certificate has not been altered since the drill ran.
+- **Command:** `restore-prove verify --proof ./proofs/<proof_id>_proof.json --pubkey ./keys/restore_prove.pub`
+- **Outcome:** Validates the Ed25519 signature and SHA-256 evidence hashes offline using only the public key, exiting non-zero immediately if any timestamp, RTO, or check status was tampered with.
+
+---
 
 ## Running Tests
 
