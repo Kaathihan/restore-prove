@@ -173,6 +173,20 @@ Any modification to the manifest, timestamps, RTO, check statuses, or evidence h
 
 ---
 
+## Runnable Examples
+
+End-to-end runnable scripts and a sample signed certificate are available in [`examples/`](examples/):
+
+- [`examples/demo.sh`](examples/demo.sh) — Bash demo script (generates an Ed25519 keypair, creates temporary backup fixtures, runs sandboxed verification, and verifies the signed proof)
+- [`examples/demo.ps1`](examples/demo.ps1) — Windows PowerShell equivalent
+- [`examples/sample-certificate.md`](examples/sample-certificate.md) — Real generated Proof-of-Restore Markdown certificate
+
+```bash
+./examples/demo.sh
+```
+
+---
+
 ## Running Tests
 
 ```bash
