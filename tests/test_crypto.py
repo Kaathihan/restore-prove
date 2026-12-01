@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import os
 import stat
 from pathlib import Path
 
@@ -20,8 +21,9 @@ def test_keygen_creates_keypair_with_strict_permissions(tmp_path: Path) -> None:
     assert pub.is_file()
     assert len(fp) == 64  # SHA-256 hex
 
-    priv_mode = stat.S_IMODE(priv.stat().st_mode)
-    assert priv_mode == 0o600
+    if os.name != "nt":
+        priv_mode = stat.S_IMODE(priv.stat().st_mode)
+        assert priv_mode == 0o600
 
 
 def test_sign_and_verify_roundtrip(tmp_path: Path) -> None:
